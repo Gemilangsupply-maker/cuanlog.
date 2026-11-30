@@ -17,10 +17,16 @@
       --mint: #34f5c5;
       --cy: #22d3ee;
       --vi: #7c5cff;
+      --tr: #38bdf8;
+      --trb: rgba(56, 189, 248, 0.14);
       --gr: #34f5c5;
       --grb: rgba(52, 245, 197, 0.14);
       --rd: #fb7185;
       --rdb: rgba(251, 113, 133, 0.14);
+      --bal-bg: linear-gradient(145deg, #161e31 0%, #0d1322 65%, #14142b 100%);
+      --bal-bd: rgba(52, 245, 197, 0.24);
+      --bal-tx: #f8fafc;
+      --bal-mt: #94a3b8;
       --sh: 0 10px 28px rgba(0, 0, 0, 0.35);
     }
     body.light {
@@ -34,10 +40,16 @@
       --mint: #0ea5a4;
       --cy: #0284c7;
       --vi: #6d28d9;
+      --tr: #0284c7;
+      --trb: rgba(2, 132, 199, 0.12);
       --gr: #059669;
       --grb: rgba(5, 150, 105, 0.12);
       --rd: #e11d48;
       --rdb: rgba(225, 29, 72, 0.12);
+      --bal-bg: linear-gradient(145deg, #ffffff 0%, #eef6fb 70%, #e4eef9 100%);
+      --bal-bd: rgba(2, 132, 199, 0.28);
+      --bal-tx: #0f172a;
+      --bal-mt: #475569;
       --sh: 0 6px 20px rgba(15, 23, 42, 0.06);
     }
     * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
@@ -74,41 +86,42 @@
     }
     .bal {
       position: relative; overflow: hidden;
-      background: linear-gradient(145deg, #161e31 0%, #0d1322 65%, #14142b 100%);
-      border: 1px solid rgba(52, 245, 197, 0.24); border-radius: 20px;
-      padding: 20px; color: #f8fafc;
-      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.38); margin-bottom: 16px;
+      background: var(--bal-bg);
+      border: 1px solid var(--bal-bd); border-radius: 20px;
+      padding: 20px; color: var(--bal-tx);
+      box-shadow: var(--sh); margin-bottom: 16px;
     }
     .bal::before {
       content: ""; position: absolute; top: 0; left: 0; right: 0; height: 3px;
       background: linear-gradient(90deg, #22d3ee, #34f5c5, #7c5cff);
     }
-    .blbl { font-size: 11px; color: #94a3b8; text-transform: uppercase; letter-spacing: 0.8px; font-weight: 600; }
-    .bamt { font-size: 30px; font-weight: 800; letter-spacing: -0.8px; margin: 4px 0 16px; word-break: break-word; color: #ffffff; }
+    .blbl { font-size: 11px; color: var(--bal-mt); text-transform: uppercase; letter-spacing: 0.8px; font-weight: 600; }
+    .bamt { font-size: 30px; font-weight: 800; letter-spacing: -0.8px; margin: 4px 0 16px; word-break: break-word; color: var(--bal-tx); }
     .wg, .fr { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
     .wg { margin-bottom: 14px; }
-    .wb { background: rgba(255, 255, 255, 0.04); border: 1px solid rgba(34, 211, 238, 0.16); border-radius: 12px; padding: 10px 12px; }
-    .wb small, .fi small { display: block; font-size: 11px; color: #94a3b8; }
-    .wb strong { font-size: 14px; color: #f8fafc; }
-    .fr { padding-top: 12px; border-top: 1px solid rgba(255, 255, 255, 0.08); }
-    .fin { color: #34f5c5; font-weight: 700; font-size: 14px; }
-    .fout { color: #fb7185; font-weight: 700; font-size: 14px; }
+    .wb { background: var(--sf2); border: 1px solid var(--bd); border-radius: 12px; padding: 10px 12px; }
+    .wb small, .fi small { display: block; font-size: 11px; color: var(--bal-mt); }
+    .wb strong { font-size: 14px; color: var(--bal-tx); }
+    .fr { padding-top: 12px; border-top: 1px solid var(--bd); }
+    .fin { color: var(--gr); font-weight: 700; font-size: 14px; }
+    .fout { color: var(--rd); font-weight: 700; font-size: 14px; }
     .card {
       background: var(--sf); border: 1px solid var(--bd); border-radius: 16px;
       padding: 16px; margin-bottom: 16px; box-shadow: var(--sh);
     }
-    .st { font-size: 14px; font-weight: 700; margin-bottom: 12px; display: flex; align-items: center; justify-content: space-between; }
+    .st { font-size: 14px; font-weight: 700; margin-bottom: 12px; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
     .tabs {
-      display: grid; grid-template-columns: 1fr 1fr; gap: 8px;
+      display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 6px;
       background: var(--sf2); padding: 4px; border-radius: 12px;
       margin-bottom: 14px; border: 1px solid var(--bd);
     }
     .tab {
       border: none; background: transparent; color: var(--mt);
-      padding: 10px; border-radius: 9px; font-weight: 700; font-size: 13px; cursor: pointer;
+      padding: 10px 6px; border-radius: 9px; font-weight: 700; font-size: 12px; cursor: pointer;
     }
     .tab.ain { background: var(--grb); color: var(--gr); box-shadow: inset 0 0 0 1px rgba(52, 245, 197, 0.28); }
     .tab.aout { background: var(--rdb); color: var(--rd); box-shadow: inset 0 0 0 1px rgba(251, 113, 133, 0.28); }
+    .tab.atr { background: var(--trb); color: var(--tr); box-shadow: inset 0 0 0 1px rgba(56, 189, 248, 0.28); }
     .fg { display: grid; gap: 10px; }
     .r2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
     .fl label { display: block; font-size: 11px; font-weight: 600; color: var(--mt); margin-bottom: 5px; }
@@ -117,6 +130,12 @@
       padding: 11px 12px; border-radius: 10px; font-size: 14px; outline: none; font-family: inherit; min-height: 44px;
     }
     .fl input:focus, .fl select:focus, .si:focus { border-color: var(--cy); box-shadow: 0 0 0 2px rgba(34, 211, 238, 0.16); }
+    .cat-row { display: flex; gap: 6px; align-items: center; }
+    .cat-row select { flex: 1; }
+    .mbtn {
+      background: var(--sf2); border: 1px solid var(--bd); color: var(--tx);
+      border-radius: 10px; padding: 0 12px; min-height: 44px; font-size: 12px; font-weight: 700; cursor: pointer; white-space: nowrap;
+    }
     .aw { position: relative; }
     .ap { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); color: var(--mint); font-weight: 700; font-size: 14px; pointer-events: none; }
     .aw input { padding-left: 38px; font-size: 18px; font-weight: 700; }
@@ -127,21 +146,27 @@
       cursor: pointer; margin-top: 4px; box-shadow: 0 6px 18px rgba(34, 211, 238, 0.25);
     }
     .sbtn:active { transform: scale(0.98); }
+    .cancel-edit {
+      width: 100%; background: transparent; border: 1px solid var(--bd); color: var(--mt);
+      border-radius: 10px; padding: 9px; font-size: 12px; font-weight: 600; cursor: pointer; display: none;
+    }
+    .cancel-edit.show { display: block; }
     .ch-wrap { background: var(--sf2); border: 1px solid var(--bd); border-radius: 12px; padding: 12px; margin-bottom: 14px; }
-    .ch-hd { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; font-size: 11px; color: var(--mt); }
+    .ch-hd { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; font-size: 11px; color: var(--mt); gap: 8px; }
     .ch-leg { display: flex; gap: 10px; }
     .ch-leg span { display: flex; align-items: center; gap: 4px; }
     .dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
     .dot.in { background: var(--gr); }
     .dot.out { background: var(--rd); }
     .ch-bars { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; align-items: end; height: 110px; padding-top: 8px; }
-    .ch-col { display: flex; flex-direction: column; align-items: center; gap: 5px; height: 100%; justify-content: flex-end; cursor: pointer; }
+    .ch-col { display: flex; flex-direction: column; align-items: center; gap: 5px; height: 100%; justify-content: flex-end; cursor: pointer; padding: 3px 2px; border-radius: 8px; }
+    .ch-col.active { background: rgba(34, 211, 238, 0.14); outline: 1px solid rgba(34, 211, 238, 0.45); }
     .ch-pair { display: flex; align-items: flex-end; gap: 3px; height: 84px; width: 100%; justify-content: center; }
     .ch-b { width: 10px; border-radius: 4px 4px 2px 2px; min-height: 2px; transition: height 0.25s ease; }
     .ch-b.in { background: linear-gradient(180deg, #34f5c5, #0ea5a4); }
     .ch-b.out { background: linear-gradient(180deg, #fb7185, #e11d48); }
     .ch-lbl { font-size: 10px; color: var(--mt); font-weight: 600; }
-    .ctl { display: flex; flex-direction: column; gap: 10px; margin-bottom: 12px; }
+    .ctl { display: flex; flex-direction: column; gap: 8px; margin-bottom: 12px; }
     .si { min-height: auto; padding: 10px 12px; font-size: 13px; }
     .pills { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 2px; }
     .pill {
@@ -159,14 +184,18 @@
     .bdg { width: 38px; height: 38px; border-radius: 10px; display: grid; place-items: center; font-weight: 800; font-size: 15px; flex-shrink: 0; }
     .bdg.in { background: var(--grb); color: var(--gr); }
     .bdg.out { background: var(--rdb); color: var(--rd); }
+    .bdg.tr { background: var(--trb); color: var(--tr); }
     .inf { min-width: 0; }
     .tt { font-size: 14px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .tm { font-size: 11px; color: var(--mt); margin-top: 2px; }
-    .ir { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
-    .ta { font-size: 14px; font-weight: 700; text-align: right; }
+    .ir { display: flex; align-items: center; gap: 4px; flex-shrink: 0; }
+    .ta { font-size: 14px; font-weight: 700; text-align: right; margin-right: 4px; }
     .ta.in { color: var(--gr); }
     .ta.out { color: var(--rd); }
-    .dbtn { background: transparent; border: none; color: var(--mt); font-size: 16px; cursor: pointer; padding: 4px 6px; border-radius: 6px; }
+    .ta.tr { color: var(--tr); }
+    .ebtn, .dbtn { background: transparent; border: none; color: var(--mt); font-size: 14px; cursor: pointer; padding: 4px 6px; border-radius: 6px; }
+    .ebtn:hover { color: var(--cy); background: var(--sf); }
+    .dbtn:hover { color: var(--rd); background: var(--sf); }
     .empty { text-align: center; padding: 24px 12px; color: var(--mt); font-size: 13px; }
     .tg-row { display: flex; gap: 8px; margin-top: 12px; }
     .tg-btn {
@@ -179,7 +208,189 @@
     .tg-box { display: none; margin-top: 10px; padding: 12px; background: var(--sf2); border: 1px solid var(--bd); border-radius: 12px; gap: 8px; flex-direction: column; }
     .tg-box.open { display: flex; }
     .tg-hint { font-size: 11px; color: var(--mt); line-height: 1.4; }
-    .tools { display: flex; gap: 8px; margin-top: 10px; }
+    .tools { display: flex; gap: 8px; margin-top: 10px; flex-wrap: wrap; }
+    .tbtn { flex: 1; min-width: 100px; background: var(--sf2); border: 1px solid var(--bd); color: var(--tx); padding: 10px; border-radius: 10px; font-size: 12px; font-weight: 600; cursor: pointer; }
+    .tbtn.dng { color: var(--rd); }
+    .tbtn.armed { background: var(--rdb); border-color: var(--rd); color: var(--rd); }
+    .toast {
+      position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%) translateY(20px);
+      background: #162033; border: 1px solid rgba(52, 245, 197, 0.35); color: #f8fafc;
+      padding: 10px 16px; border-radius: 12px; font-size: 12px; font-weight: 600;
+      opacity: 0; pointer-events: none; transition: all 0.25s; z-index: 99;
+      max-width: 90vw; text-align: center; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header class="hd">
+      <div class="br">
+        <div class="logo">
+          <img src="logo.jpg" alt="CuanLog" onerror="this.style.display='none';this.nextElementSibling.style.display='block';" />
+          <svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" aria-label="Logo CuanLog">
+            <defs>
+              <linearGradient id="g1" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#22d3ee" />
+                <stop offset="50%" stop-color="#34f5c5" />
+                <stop offset="100%" stop-color="#7c5cff" />
+              </linearGradient>
+              <linearGradient id="g2" x1="0%" y1="100%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#38bdf8" />
+                <stop offset="100%" stop-color="#34f5c5" />
+              </linearGradient>
+            </defs>
+            <rect width="120" height="120" rx="22" fill="#0c101b" />
+            <line x1="60" y1="20" x2="60" y2="30" stroke="url(#g1)" stroke-width="3" stroke-linecap="round" />
+            <circle cx="60" cy="17" r="5" fill="#172033" stroke="url(#g1)" stroke-width="2.5" />
+            <rect x="14" y="51" width="9" height="24" rx="4.5" fill="#182033" stroke="url(#g1)" stroke-width="2.5" />
+            <rect x="97" y="51" width="9" height="24" rx="4.5" fill="#182033" stroke="url(#g1)" stroke-width="2.5" />
+            <rect x="24" y="30" width="72" height="66" rx="22" fill="#161c2e" stroke="url(#g1)" stroke-width="3.2" />
+            <rect x="33" y="42" width="54" height="36" rx="12" fill="#0c1526" stroke="#34f5c5" stroke-width="2.2" />
+            <polyline points="42,68 53,57 60,64 74,50" fill="none" stroke="url(#g2)" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round" />
+            <polygon points="67,48 78,46 76,57" fill="#34f5c5" />
+            <rect x="52" y="85" width="16" height="3.5" rx="2" fill="#34f5c5" />
+          </svg>
+        </div>
+        <div>
+          <h1>CuanLog</h1>
+          <span>Catatan Arus Kas Harian</span>
+        </div>
+      </div>
+      <button id="themeBtn" class="ibtn" type="button" title="Ganti Tema">☀️</button>
+    </header>
+
+    <section class="bal">
+      <div class="blbl">Total Saldo</div>
+      <div id="totalBalance" class="bamt">Rp 0</div>
+      <div class="wg">
+        <div class="wb"><small>Tunai (Cash)</small><strong id="cashBalance">Rp 0</strong></div>
+        <div class="wb"><small>Bank / E-Wallet</small><strong id="bankBalance">Rp 0</strong></div>
+      </div>
+      <div class="fr">
+        <div class="fi"><small>Total Pemasukan</small><span id="totalIncome" class="fin">+Rp 0</span></div>
+        <div class="fi"><small>Total Pengeluaran</small><span id="totalExpense" class="fout">-Rp 0</span></div>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="st">
+        <span id="formTitle">Catat Transaksi</span>
+        <span id="editBadge" style="font-size:11px;color:var(--cy);display:none;">Mode Edit</span>
+      </div>
+      <div class="tabs">
+        <button type="button" id="tabIn" class="tab ain">+ Masuk</button>
+        <button type="button" id="tabOut" class="tab">- Keluar</button>
+        <button type="button" id="tabTr" class="tab">⇄ Transfer</button>
+      </div>
+      <form id="txForm" class="fg">
+        <div class="fl">
+          <label for="amount">Nominal</label>
+          <div class="aw">
+            <span class="ap">Rp</span>
+            <input type="text" id="amount" inputmode="numeric" placeholder="0" autocomplete="off" required />
+          </div>
+        </div>
+
+        <div id="standardFields" class="r2">
+          <div class="fl">
+            <label for="wallet">Dompet</label>
+            <select id="wallet">
+              <option value="Cash">Cash (Tunai)</option>
+              <option value="Bank">Bank / E-Wallet</option>
+            </select>
+          </div>
+          <div class="fl">
+            <label for="category">Kategori</label>
+            <div class="cat-row">
+              <select id="category"></select>
+              <button type="button" id="addCatBtn" class="mbtn" title="Tambah Kategori">+ Kat</button>
+            </div>
+          </div>
+        </div>
+
+        <div id="transferFields" class="r2" style="display:none;">
+          <div class="fl">
+            <label for="fromWallet">Dari Dompet</label>
+            <select id="fromWallet">
+              <option value="Bank">Bank / E-Wallet</option>
+              <option value="Cash">Cash (Tunai)</option>
+            </select>
+          </div>
+          <div class="fl">
+            <label for="toWallet">Ke Dompet</label>
+            <select id="toWallet">
+              <option value="Cash">Cash (Tunai)</option>
+              <option value="Bank">Bank / E-Wallet</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="r2">
+          <div class="fl">
+            <label for="note">Catatan</label>
+            <input type="text" id="note" placeholder="Orderan / Makan" maxlength="60" />
+          </div>
+          <div class="fl">
+            <label for="date">Tanggal</label>
+            <input type="date" id="date" required />
+          </div>
+        </div>
+        <button type="submit" id="submitBtn" class="sbtn">Simpan Transaksi</button>
+        <button type="button" id="cancelEditBtn" class="cancel-edit">Batal Edit</button>
+      </form>
+    </section>
+
+    <section class="card">
+      <div class="st">
+        <span>Riwayat &amp; Grafik</span>
+        <span id="txCount" style="font-size:12px;color:var(--mt)">0 data</span>
+      </div>
+
+      <div class="ch-wrap">
+        <div class="ch-hd">
+          <span>Arus Kas 7 Hari (ketuk untuk filter hari)</span>
+          <div class="ch-leg">
+            <span><i class="dot in"></i>Masuk</span>
+            <span><i class="dot out"></i>Keluar</span>
+          </div>
+        </div>
+        <div id="chartBars" class="ch-bars"></div>
+      </div>
+
+      <div class="ctl">
+        <input type="text" id="searchInput" class="si" placeholder="Cari catatan, kategori, atau dompet..." />
+        <div class="pills">
+          <button type="button" class="pill act" data-filter="all">Semua</button>
+          <button type="button" class="pill" data-filter="today">Hari Ini</button>
+          <button type="button" class="pill" data-filter="month">Bulan Ini</button>
+          <button type="button" class="pill" data-filter="in">Masuk</button>
+          <button type="button" class="pill" data-filter="out">Keluar</button>
+          <button type="button" class="pill" data-filter="tr">Transfer</button>
+          <button type="button" class="pill" data-filter="Cash">Cash</button>
+          <button type="button" class="pill" data-filter="Bank">Bank</button>
+        </div>
+      </div>
+
+      <div id="txList" class="list">
+        <div class="empty">Belum ada transaksi yang tercatat.</div>
+      </div>
+
+      <div class="tg-row">
+        <button type="button" id="tgBtn" class="tg-btn">✈️ Kirim Laporan Hari Ini ke Telegram</button>
+        <button type="button" id="tgCfgBtn" class="tg-cfg">⚙️ Bot</button>
+      </div>
+
+      <div id="tgBox" class="tg-box">
+        <div class="fl">
+          <label for="tgToken">Bot Token (dari @BotFather)</label>
+          <input type="password" id="tgToken" placeholder="123456:ABC-DEF..." />
+        </div>
+        <div class="fl">
+          <label for="tgChat">Chat ID Telegram</label>
+          <input type="text" id="tgChat" placeholder="Contoh: 123456789" />
+        </div>
+        <div class="tg-hint">Tersimpan lokal di perangkat Anda. Pastikan Anda sudah menekan /start: 8px; margin-top: 10px; }
     .tbtn { flex: 1; background: var(--sf2); border: 1px solid var(--bd); color: var(--tx); padding: 10px; border-radius: 10px; font-size: 12px; font-weight: 600; cursor: pointer; }
     .tbtn.dng { color: var(--rd); }
     .toast {
