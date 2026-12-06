@@ -1,391 +1,496 @@
+```html
 <!DOCTYPE html>
 <html lang="id">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <meta name="theme-color" content="#0b0f19" />
-  <title>CuanLog — Catatan Arus Kas</title>
+  <meta name="theme-color" content="#083d35" />
+  <title>CuanLog — Mobile Cashflow &amp; Rekening</title>
   <style>
     :root {
-      color-scheme: dark;
-      --bg: #0b0f19;
-      --sf: #131927;
-      --sf2: #1a2235;
-      --bd: #25304a;
-      --tx: #f1f5f9;
-      --mt: #8b9bb4;
-      --mint: #34f5c5;
-      --cy: #22d3ee;
-      --vi: #7c5cff;
-      --tr: #38bdf8;
-      --trb: rgba(56, 189, 248, 0.14);
-      --gr: #34f5c5;
-      --grb: rgba(52, 245, 197, 0.14);
-      --rd: #fb7185;
-      --rdb: rgba(251, 113, 133, 0.14);
-      --bal-bg: linear-gradient(135deg, #102a43 0%, #0d1b2a 55%, #162447 100%);
-      --bal-bd: rgba(52, 245, 197, 0.32);
-      --bal-tx: #f8fafc;
-      --bal-mt: #cbd5e1;
-      --bal-box: rgba(15, 23, 42, 0.52);
-      --bal-box-bd: rgba(34, 211, 238, 0.24);
-      --sh: 0 10px 28px rgba(0, 0, 0, 0.35);
-    }
-    body.light {
       color-scheme: light;
-      --bg: #f1f6f9;
+      --hero-bg: linear-gradient(155deg, #063830 0%, #0b5345 55%, #083d35 100%);
+      --card-top: linear-gradient(100deg, #0f766e 0%, #10b981 100%);
+      --nav-bg: #083b33;
+      --fab-bg: linear-gradient(145deg, #34d399, #059669);
+      --bg: #f3f7f6;
+      --sheet: #ffffff;
       --sf: #ffffff;
-      --sf2: #f4f8fb;
-      --bd: #dce6ef;
-      --tx: #0f172a;
-      --mt: #64748b;
-      --mint: #0ea5a4;
-      --cy: #0284c7;
-      --vi: #6d28d9;
-      --tr: #0284c7;
-      --trb: rgba(2, 132, 199, 0.12);
+      --sf2: #f2f7f5;
+      --bd: #dceae5;
+      --tx: #0d2622;
+      --mt: #5c7570;
+      --pri: #0d7a5f;
+      --pri-soft: #e6f6f1;
+      --cy: #0d9488;
+      --mint: #10b981;
       --gr: #059669;
       --grb: rgba(5, 150, 105, 0.12);
       --rd: #e11d48;
       --rdb: rgba(225, 29, 72, 0.12);
-      --bal-bg: linear-gradient(135deg, #0f4c5c 0%, #136f63 55%, #1d3557 100%);
-      --bal-bd: rgba(14, 165, 164, 0.35);
-      --bal-tx: #ffffff;
-      --bal-mt: #e2e8f0;
-      --bal-box: rgba(255, 255, 255, 0.14);
-      --bal-box-bd: rgba(255, 255, 255, 0.28);
-      --sh: 0 6px 20px rgba(15, 23, 42, 0.06);
+      --yl: #d97706;
+      --ylb: rgba(217, 119, 6, 0.12);
+      --tr: #0d9488;
+      --trb: rgba(13, 148, 136, 0.12);
+      --sh: 0 8px 24px rgba(6, 56, 48, 0.08);
+      --sh-card: 0 12px 28px rgba(6, 56, 48, 0.24);
     }
+
+    body.dark {
+      color-scheme: dark;
+      --hero-bg: linear-gradient(160deg, #051c18 0%, #0b332c 60%, #07221d 100%);
+      --card-top: linear-gradient(100deg, #0d6e5a 0%, #059669 100%);
+      --nav-bg: #071b18;
+      --fab-bg: linear-gradient(145deg, #34d399, #0d9488);
+      --bg: #081211;
+      --sheet: #0c1917;
+      --sf: #11221f;
+      --sf2: #172d29;
+      --bd: #22403a;
+      --tx: #ecfdf5;
+      --mt: #8fb3aa;
+      --pri: #34d399;
+      --pri-soft: rgba(52, 211, 153, 0.14);
+      --cy: #2dd4bf;
+      --mint: #34d399;
+      --gr: #34d399;
+      --grb: rgba(52, 211, 153, 0.14);
+      --rd: #fb7185;
+      --rdb: rgba(251, 113, 133, 0.14);
+      --yl: #fbbf24;
+      --ylb: rgba(251, 191, 36, 0.14);
+      --tr: #2dd4bf;
+      --trb: rgba(45, 212, 191, 0.14);
+      --sh: 0 10px 26px rgba(0, 0, 0, 0.34);
+      --sh-card: 0 14px 32px rgba(0, 0, 0, 0.48);
+    }
+
+    body.dark {
+      color-scheme: dark;
+      --hero-bg: linear-gradient(160deg, #071b3a 0%, #0d2b5c 60%, #091d3e 100%);
+      --card-top: linear-gradient(100deg, #1d6fd6 0%, #10a398 100%);
+      --nav-bg: #0c182e;
+      --fab-bg: linear-gradient(145deg, #22d3ee, #0284c7);
+      --bg: #0b1120;
+      --sheet: #0f172a;
+      --sf: #151f33;
+      --sf2: #1c2841;
+      --bd: #263552;
+      --tx: #f1f5f9;
+      --mt: #94a3b8;
+      --pri: #38bdf8;
+      --pri-soft: rgba(56, 189, 248, 0.14);
+      --cy: #22d3ee;
+      --mint: #34f5c5;
+      --gr: #34f5c5;
+      --grb: rgba(52, 245, 197, 0.14);
+      --rd: #fb7185;
+      --rdb: rgba(251, 113, 133, 0.14);
+      --yl: #fbbf24;
+      --ylb: rgba(251, 191, 36, 0.14);
+      --tr: #38bdf8;
+      --trb: rgba(56, 189, 248, 0.14);
+      --sh: 0 10px 26px rgba(0, 0, 0, 0.32);
+      --sh-card: 0 14px 32px rgba(0, 0, 0, 0.45);
+    }
+
     * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
       background: var(--bg);
       color: var(--tx);
-      line-height: 1.5;
+      line-height: 1.45;
       min-height: 100vh;
-      padding-bottom: 40px;
+      padding-bottom: 92px;
       transition: background 0.2s, color 0.2s;
     }
-    .app { max-width: 480px; margin: 0 auto; padding: 16px; }
-    .hd { display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px; }
-    .br { display: flex; align-items: center; gap: 11px; }
-    .logo {
-      width: 42px; height: 42px; border-radius: 12px; overflow: hidden;
-      background: #0c101b; border: 1px solid rgba(52, 245, 197, 0.35);
-      box-shadow: 0 0 14px rgba(34, 211, 238, 0.22);
-      display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+
+    .app {
+      max-width: 480px;
+      margin: 0 auto;
+      min-height: 100vh;
+      background: var(--bg);
+      position: relative;
     }
-    .logo img { width: 100%; height: 100%; object-fit: cover; display: block; }
-    .logo svg { width: 100%; height: 100%; display: none; }
-    .br h1 {
-      font-size: 19px; font-weight: 800; letter-spacing: -0.3px;
-      background: linear-gradient(90deg, var(--cy), var(--mint));
-      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+
+    /* ================= HERO TOP BANKING HEADER ================= */
+    .hero {
+      position: relative;
+      background: var(--hero-bg);
+      padding: 16px 16px 38px;
+      color: #ffffff;
+      overflow: hidden;
     }
-    .br span { display: block; font-size: 11px; color: var(--mt); }
-    .ibtn {
-      background: var(--sf); border: 1px solid var(--bd); color: var(--tx);
-      width: 38px; height: 38px; border-radius: 10px;
-      display: grid; place-items: center; cursor: pointer; font-size: 16px;
+    .hero::before,
+    .hero::after {
+      content: "";
+      position: absolute;
+      border-radius: 50%;
+      pointer-events: none;
     }
-    .bal {
-      position: relative; overflow: hidden;
-      background: var(--bal-bg);
-      border: 1px solid var(--bal-bd); border-radius: 20px;
-      padding: 20px; color: var(--bal-tx);
+    .hero::before {
+      width: 240px; height: 240px;
+      top: -90px; right: -70px;
+      background: radial-gradient(circle, rgba(52, 211, 153, 0.24), transparent 70%);
+    }
+    .hero::after {
+      width: 220px; height: 220px;
+      bottom: -90px; left: -60px;
+      background: radial-gradient(circle, rgba(251, 191, 36, 0.14), transparent 70%);
+    }
+    .hero::after {
+      width: 220px; height: 220px;
+      bottom: -90px; left: -60px;
+      background: radial-gradient(circle, rgba(52, 245, 197, 0.16), transparent 70%);
+    }
+
+    .hd {
+      position: relative; z-index: 2;
+      display: flex; align-items: center; justify-content: space-between;
+      margin-bottom: 12px;
+    }
+    .brand-mark {
+      display: flex; align-items: baseline; gap: 3px;
+      letter-spacing: -0.6px;
+    }
+    .brand-mark .b-light {
+      font-size: 21px; font-weight: 500; font-style: italic; opacity: 0.92;
+    }
+    .brand-mark .b-bold {
+      font-size: 23px; font-weight: 900; font-style: italic; letter-spacing: -0.8px;
+    }
+    .hd-icons {
+      display: flex; align-items: center; gap: 8px;
+    }
+    .h-icbtn {
+      width: 38px; height: 38px; border-radius: 11px;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      background: rgba(255, 255, 255, 0.1);
+      color: #ffffff;
+      display: grid; place-items: center;
+      cursor: pointer; touch-action: manipulation;
+      backdrop-filter: blur(6px);
+      transition: transform 0.15s, background 0.15s;
+    }
+    .h-icbtn:active { transform: scale(0.93); background: rgba(255, 255, 255, 0.2); }
+    .h-icbtn svg { width: 19px; height: 19px; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+    .greeting {
+      position: relative; z-index: 2;
+      font-size: 12px; letter-spacing: 0.6px;
+      color: rgba(255, 255, 255, 0.84);
+      margin-bottom: 14px;
+      text-transform: uppercase;
+    }
+    .greeting strong { color: #ffffff; font-weight: 800; }
+
+    /* ================= TWO-TONE FLOATING BALANCE CARD ================= */
+    .bank-card {
+      position: relative; z-index: 2;
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: var(--sh-card);
+      background: var(--sf);
+    }
+    .bc-top {
+      background: var(--card-top);
+      padding: 13px 16px 14px;
+      color: #ffffff;
+    }
+    .bc-pill {
+      display: inline-flex; align-items: center; gap: 6px;
+      border: 1px solid rgba(255, 255, 255, 0.55);
+      background: rgba(255, 255, 255, 0.14);
+      color: #ffffff;
+      border-radius: 999px;
+      padding: 4px 11px;
+      font-size: 11px; font-weight: 700;
+      margin-bottom: 8px;
+      cursor: pointer; touch-action: manipulation;
+    }
+    .bc-rek-row {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    }
+    .bc-rek-text {
+      font-size: 13px; font-weight: 700; letter-spacing: 0.3px;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    .bc-copy {
+      border: none; background: rgba(255, 255, 255, 0.2); color: #ffffff;
+      border-radius: 8px; padding: 5px 8px; font-size: 11px; font-weight: 700;
+      display: inline-flex; align-items: center; gap: 4px;
+      cursor: pointer; flex-shrink: 0; touch-action: manipulation;
+    }
+    .bc-copy:active { transform: scale(0.95); }
+
+    .bc-body {
+      padding: 15px 16px 12px;
+      background: var(--sf);
+      color: var(--tx);
+    }
+    .bc-lbl { font-size: 12px; color: var(--mt); font-weight: 500; }
+    .bc-bal-row {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      margin: 4px 0 12px;
+    }
+    .bc-amt-wrap { display: flex; align-items: baseline; gap: 6px; min-width: 0; }
+    .bc-curr { font-size: 18px; font-weight: 800; color: var(--tx); }
+    .bc-amt {
+      font-size: 24px; font-weight: 900; letter-spacing: -0.5px; color: var(--tx);
+      word-break: break-word;
+    }
+    .eye-btn {
+      border: none; background: var(--pri-soft); color: var(--pri);
+      width: 36px; height: 36px; border-radius: 10px;
+      display: grid; place-items: center; cursor: pointer; flex-shrink: 0;
+      touch-action: manipulation;
+    }
+    .eye-btn svg { width: 19px; height: 19px; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+    .bc-foot {
+      display: flex; align-items: center; justify-content: space-between;
+      padding-top: 10px;
+      border-top: 1px solid var(--bd);
+    }
+    .bc-link {
+      border: none; background: transparent; color: var(--pri);
+      font-size: 12px; font-weight: 700;
+      display: inline-flex; align-items: center; gap: 6px;
+      cursor: pointer; touch-action: manipulation; padding: 4px 0;
+    }
+    .bc-flow-mini {
+      display: flex; align-items: center; gap: 10px; font-size: 11px; font-weight: 700;
+    }
+    .bc-flow-mini .in { color: var(--gr); }
+    .bc-flow-mini .out { color: var(--rd); }
+
+    /* ================= CURVED MAIN SHEET ================= */
+    .main-sheet {
+      position: relative; z-index: 3;
+      margin-top: -18px;
+      background: var(--bg);
+      border-radius: 24px 24px 0 0;
+      padding: 18px 15px 16px;
+      min-height: calc(100vh - 280px);
+    }
+
+    .view-sec { display: none; }
+    .view-sec.active { display: block; animation: fadeIn 0.18s ease-out; }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Ringkasan Cepat Horizontal Strip */
+    .wallet-strip {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px;
+      margin-bottom: 10px;
+    }
+    .ws-box {
+      background: var(--sf); border: 1px solid var(--bd);
+      border-radius: 14px; padding: 10px 10px;
+      box-shadow: var(--sh); min-width: 0;
+    }
+    .ws-box small { display: block; font-size: 10px; font-weight: 600; color: var(--mt); margin-bottom: 3px; }
+    .ws-box strong { display: block; font-size: 12px; font-weight: 800; color: var(--tx); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+    .debt-strip {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 8px;
+      margin-bottom: 16px;
+    }
+    .ds-box {
+      background: var(--sf); border: 1px solid var(--bd);
+      border-radius: 14px; padding: 10px 12px;
+      box-shadow: var(--sh); display: flex; align-items: center; justify-content: space-between; gap: 6px;
+      cursor: pointer; touch-action: manipulation;
+    }
+    .ds-box small { display: block; font-size: 10px; font-weight: 600; color: var(--mt); }
+    .ds-box strong { font-size: 13px; font-weight: 800; }
+    .ds-piu strong { color: var(--yl); }
+    .ds-hut strong { color: var(--rd); }
+
+    /* ================= MENU UTAMA (MYBCA STYLE 4-COL GRID) ================= */
+    .sec-head {
+      display: flex; align-items: center; justify-content: space-between;
+      margin-bottom: 12px;
+    }
+    .sec-head h2 {
+      font-size: 16px; font-weight: 800; color: var(--tx); letter-spacing: -0.2px;
+    }
+    .sec-head button {
+      border: none; background: transparent; color: var(--pri);
+      font-size: 12px; font-weight: 700; cursor: pointer; touch-action: manipulation;
+    }
+
+    .menu-grid {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px 8px;
+      background: var(--sf); border: 1px solid var(--bd);
+      border-radius: 18px; padding: 16px 10px;
+      box-shadow: var(--sh); margin-bottom: 14px;
+    }
+    .m-tile {
+      border: none; background: transparent; color: var(--tx);
+      display: flex; flex-direction: column; align-items: center; gap: 7px;
+      cursor: pointer; touch-action: manipulation; padding: 2px;
+    }
+    .m-tile:active .m-ico { transform: scale(0.92); }
+    .m-ico {
+      width: 48px; height: 48px; border-radius: 16px;
+      background: var(--pri-soft); color: var(--pri);
+      display: grid; place-items: center; font-size: 20px;
+      transition: transform 0.15s;
+      position: relative;
+    }
+    .m-ico.c-in { background: var(--grb); color: var(--gr); }
+    .m-ico.c-out { background: var(--rdb); color: var(--rd); }
+    .m-ico.c-tr { background: var(--trb); color: var(--tr); }
+    .m-ico.c-piu { background: var(--ylb); color: var(--yl); }
+    .m-ico.c-hut { background: var(--rdb); color: var(--rd); }
+    .m-lbl {
+      font-size: 11px; font-weight: 600; color: var(--mt);
+      text-align: center; line-height: 1.2;
+    }
+
+    /* Quick Strip (Mirip NFC Pay / QRIS Tap di myBCA) */
+    .quick-bar {
+      width: 100%;
+      background: var(--sf); border: 1px solid var(--bd);
+      border-radius: 16px; padding: 12px 14px;
       box-shadow: var(--sh); margin-bottom: 16px;
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      cursor: pointer; touch-action: manipulation; text-align: left;
     }
-    .bal::before {
-      content: ""; position: absolute; top: 0; left: 0; right: 0; height: 3px;
-      background: linear-gradient(90deg, #22d3ee, #34f5c5, #7c5cff);
-      z-index: 2;
+    .quick-bar:active { transform: scale(0.98); }
+    .qb-left { display: flex; align-items: center; gap: 11px; min-width: 0; }
+    .qb-ic {
+      width: 38px; height: 38px; border-radius: 12px;
+      background: linear-gradient(135deg, #0b5345, #10b981);
+      color: #ffffff; display: grid; place-items: center; font-size: 17px; flex-shrink: 0;
     }
-    .bal-art {
-      position: absolute; inset: 0; width: 100%; height: 100%;
-      object-fit: cover; opacity: 0.22; pointer-events: none; z-index: 0;
-    }
-    .bal-body { position: relative; z-index: 1; }
-    .blbl { font-size: 11px; color: var(--bal-mt); text-transform: uppercase; letter-spacing: 0.8px; font-weight: 700; }
-    .bamt { font-size: 30px; font-weight: 800; letter-spacing: -0.8px; margin: 4px 0 16px; word-break: break-word; color: var(--bal-tx); }
-    .wg, .fr { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-    .wg { margin-bottom: 14px; }
-    .wb {
-      background: var(--bal-box); border: 1px solid var(--bal-box-bd);
-      border-radius: 12px; padding: 10px 12px; backdrop-filter: blur(6px);
-    }
-    .wb small, .fi small { display: block; font-size: 11px; color: var(--bal-mt); }
-    .wb strong { font-size: 14px; color: var(--bal-tx); }
-    .fr { padding-top: 12px; border-top: 1px solid rgba(255, 255, 255, 0.16); }
-    .fin { color: #6ee7b7; font-weight: 700; font-size: 14px; }
-    .fout { color: #fda4af; font-weight: 700; font-size: 14px; }
+    .qb-txt strong { display: block; font-size: 13px; color: var(--tx); }
+    .qb-txt span { display: block; font-size: 11px; color: var(--mt); }
+    .qb-arr { font-size: 18px; color: var(--pri); font-weight: 700; }
+
+    /* ================= CARDS, FORMS & LISTS ================= */
     .card {
-      background: var(--sf); border: 1px solid var(--bd); border-radius: 16px;
-      padding: 16px; margin-bottom: 16px; box-shadow: var(--sh);
+      background: var(--sf); border: 1px solid var(--bd); border-radius: 18px;
+      padding: 15px; margin-bottom: 14px; box-shadow: var(--sh);
     }
-    .st { font-size: 14px; font-weight: 700; margin-bottom: 12px; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .st {
+      font-size: 14px; font-weight: 800; margin-bottom: 12px;
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    }
     .tabs {
       display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 6px;
       background: var(--sf2); padding: 4px; border-radius: 12px;
       margin-bottom: 14px; border: 1px solid var(--bd);
     }
+    .tabs-2 { grid-template-columns: 1fr 1fr; }
     .tab {
-      position: relative; z-index: 2; border: none; background: transparent; color: var(--mt);
-      padding: 10px 6px; border-radius: 9px; font-weight: 700; font-size: 12px; cursor: pointer;
+      border: none; background: transparent; color: var(--mt);
+      padding: 10px 6px; border-radius: 9px; font-weight: 700; font-size: 12px;
+      cursor: pointer; touch-action: manipulation;
     }
-    .tab.ain { background: var(--grb); color: var(--gr); box-shadow: inset 0 0 0 1px rgba(52, 245, 197, 0.28); }
-    .tab.aout { background: var(--rdb); color: var(--rd); box-shadow: inset 0 0 0 1px rgba(251, 113, 133, 0.28); }
-    .tab.atr { background: var(--trb); color: var(--tr); box-shadow: inset 0 0 0 1px rgba(56, 189, 248, 0.35); }
+    .tab.ain { background: var(--grb); color: var(--gr); }
+    .tab.aout { background: var(--rdb); color: var(--rd); }
+    .tab.atr { background: var(--trb); color: var(--tr); }
+    .tab.apiu { background: var(--ylb); color: var(--yl); }
+
     .fg { display: grid; gap: 10px; }
     .r2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
     .fl { min-width: 0; }
-    .fl label { display: block; font-size: 11px; font-weight: 600; color: var(--mt); margin-bottom: 5px; }
+    .fl label { display: block; font-size: 11px; font-weight: 700; color: var(--mt); margin-bottom: 5px; }
     .fl input, .fl select, .si {
       width: 100%; min-width: 0; background: var(--sf2); border: 1px solid var(--bd); color: var(--tx);
-      padding: 11px 10px; border-radius: 10px; font-size: 13px; outline: none; font-family: inherit; min-height: 44px;
+      padding: 11px 11px; border-radius: 11px; font-size: 13px; outline: none; font-family: inherit; min-height: 44px;
     }
-    .fl input:focus, .fl select:focus, .si:focus { border-color: var(--cy); box-shadow: 0 0 0 2px rgba(34, 211, 238, 0.16); }
-    .cat-row { display: flex; gap: 4px; align-items: center; min-width: 0; }
-    .cat-row select { flex: 1; min-width: 0; }
-    .mbtn {
-      background: var(--sf2); border: 1px solid var(--bd); color: var(--tx);
-      border-radius: 10px; padding: 0 8px; min-height: 44px; font-size: 11px; font-weight: 700; cursor: pointer; white-space: nowrap; flex-shrink: 0;
+    .fl input:focus, .fl select:focus, .si:focus {
+      border-color: var(--pri); box-shadow: 0 0 0 3px var(--pri-soft);
     }
+
     .aw { position: relative; }
-    .ap { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); color: var(--mint); font-weight: 700; font-size: 14px; pointer-events: none; }
-    .aw input { padding-left: 38px; font-size: 18px; font-weight: 700; }
+    .ap { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); color: var(--pri); font-weight: 800; font-size: 14px; pointer-events: none; }
+    .aw input { padding-left: 38px; font-size: 18px; font-weight: 800; }
+
     .sbtn {
       width: 100%; border: none; border-radius: 12px; padding: 13px;
-      font-size: 14px; font-weight: 800; color: #07131d;
-      background: linear-gradient(135deg, #22d3ee, #34f5c5 65%, #7c5cff 135%);
-      cursor: pointer; margin-top: 4px; box-shadow: 0 6px 18px rgba(34, 211, 238, 0.25);
+      font-size: 14px; font-weight: 800; color: #ffffff;
+      background: linear-gradient(135deg, #0b5345, #10b981);
+      cursor: pointer; margin-top: 4px; box-shadow: 0 6px 18px rgba(11, 83, 69, 0.25);
+      touch-action: manipulation;
     }
     .sbtn:active { transform: scale(0.98); }
     .cancel-edit {
       width: 100%; background: transparent; border: 1px solid var(--bd); color: var(--mt);
-      border-radius: 10px; padding: 9px; font-size: 12px; font-weight: 600; cursor: pointer; display: none;
+      border-radius: 11px; padding: 10px; font-size: 12px; font-weight: 700;
+      cursor: pointer; display: none; touch-action: manipulation;
     }
     .cancel-edit.show { display: block; }
-    .ch-wrap { background: var(--sf2); border: 1px solid var(--bd); border-radius: 12px; padding: 12px; margin-bottom: 14px; }
+
+    /* Grafik 7 Hari */
+    .ch-wrap { background: var(--sf2); border: 1px solid var(--bd); border-radius: 14px; padding: 12px; margin-bottom: 12px; }
     .ch-hd { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; font-size: 11px; color: var(--mt); gap: 8px; }
     .ch-leg { display: flex; gap: 10px; }
     .ch-leg span { display: flex; align-items: center; gap: 4px; }
     .dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
     .dot.in { background: var(--gr); }
     .dot.out { background: var(--rd); }
-    .ch-bars { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; align-items: end; height: 110px; padding-top: 8px; }
-    .ch-col { display: flex; flex-direction: column; align-items: center; gap: 5px; height: 100%; justify-content: flex-end; cursor: pointer; padding: 3px 2px; border-radius: 8px; }
-    .ch-col.active { background: rgba(34, 211, 238, 0.14); outline: 1px solid rgba(34, 211, 238, 0.45); }
-    .ch-pair { display: flex; align-items: flex-end; gap: 3px; height: 84px; width: 100%; justify-content: center; }
-    .ch-b { width: 10px; border-radius: 4px 4px 2px 2px; min-height: 2px; transition: height 0.25s ease; }
-    .ch-b.in { background: linear-gradient(180deg, #34f5c5, #0ea5a4); }
+    .ch-bars { display: grid; grid-template-columns: repeat(7, 1fr); gap: 5px; align-items: end; height: 104px; padding-top: 8px; }
+    .ch-col { display: flex; flex-direction: column; align-items: center; gap: 5px; height: 100%; justify-content: flex-end; cursor: pointer; padding: 3px 2px; border-radius: 8px; touch-action: manipulation; }
+    .ch-col.active { background: var(--pri-soft); outline: 1px solid var(--pri); }
+    .ch-pair { display: flex; align-items: flex-end; gap: 3px; height: 76px; width: 100%; justify-content: center; }
+    .ch-b { width: 9px; border-radius: 4px 4px 2px 2px; min-height: 2px; transition: height 0.25s ease; }
+    .ch-b.in { background: linear-gradient(180deg, #10b981, #059669); }
     .ch-b.out { background: linear-gradient(180deg, #fb7185, #e11d48); }
-    .ch-lbl { font-size: 10px; color: var(--mt); font-weight: 600; }
+    .ch-lbl { font-size: 10px; color: var(--mt); font-weight: 700; }
+
+    /* Filter & List */
     .ctl { display: flex; flex-direction: column; gap: 8px; margin-bottom: 12px; }
-    .si { min-height: auto; padding: 10px 12px; font-size: 13px; }
-    .pills { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 2px; }
+    .si { min-height: 42px; padding: 9px 12px; font-size: 13px; }
+    .pills { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 4px; scrollbar-width: none; }
+    .pills::-webkit-scrollbar { display: none; }
     .pill {
       border: 1px solid var(--bd); background: var(--sf2); color: var(--mt);
-      padding: 6px 12px; border-radius: 999px; font-size: 12px; font-weight: 600;
-      cursor: pointer; white-space: nowrap;
+      padding: 7px 13px; border-radius: 999px; font-size: 12px; font-weight: 700;
+      cursor: pointer; white-space: nowrap; touch-action: manipulation;
     }
-    .pill.act { background: linear-gradient(135deg, #22d3ee, #34f5c5); border-color: transparent; color: #07131d; font-weight: 700; }
-    .list { display: flex; flex-direction: column; gap: 10px; }
+    .pill.act { background: var(--pri); border-color: var(--pri); color: #ffffff; }
+
+    .list { display: flex; flex-direction: column; gap: 9px; }
     .item {
       display: flex; align-items: center; justify-content: space-between; gap: 10px;
-      padding: 12px; background: var(--sf2); border: 1px solid var(--bd); border-radius: 12px;
+      padding: 12px; background: var(--sf2); border: 1px solid var(--bd); border-radius: 13px;
     }
-    .il { display: flex; align-items: center; gap: 10px; min-width: 0; }
-    .bdg { width: 38px; height: 38px; border-radius: 10px; display: grid; place-items: center; font-weight: 800; font-size: 15px; flex-shrink: 0; }
+    .il { display: flex; align-items: center; gap: 10px; min-width: 0; flex: 1; }
+    .bdg { width: 38px; height: 38px; border-radius: 11px; display: grid; place-items: center; font-weight: 800; font-size: 14px; flex-shrink: 0; }
     .bdg.in { background: var(--grb); color: var(--gr); }
     .bdg.out { background: var(--rdb); color: var(--rd); }
     .bdg.tr { background: var(--trb); color: var(--tr); }
-    .inf { min-width: 0; }
-    .tt { font-size: 14px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .tm { font-size: 11px; color: var(--mt); margin-top: 2px; }
+    .bdg.piu { background: var(--ylb); color: var(--yl); }
+    .bdg.hut { background: var(--rdb); color: var(--rd); }
+    .inf { min-width: 0; flex: 1; }
+    .tt { font-size: 13px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .tm { font-size: 11px; color: var(--mt); margin-top: 2px; line-height: 1.35; }
     .ir { display: flex; align-items: center; gap: 4px; flex-shrink: 0; }
-    .ta { font-size: 14px; font-weight: 700; text-align: right; margin-right: 4px; }
+    .ta { font-size: 13px; font-weight: 800; text-align: right; margin-right: 4px; }
     .ta.in { color: var(--gr); }
     .ta.out { color: var(--rd); }
     .ta.tr { color: var(--tr); }
-    .ebtn, .dbtn { background: transparent; border: none; color: var(--mt); font-size: 14px; cursor: pointer; padding: 4px 6px; border-radius: 6px; }
-    .ebtn:hover { color: var(--cy); background: var(--sf); }
-    .dbtn:hover { color: var(--rd); background: var(--sf); }
-    .empty { text-align: center; padding: 24px 12px; color: var(--mt); font-size: 13px; }
-    .tg-row { display: flex; gap: 8px; margin-top: 12px; }
-    .tg-btn {
-      flex: 1; border: none; border-radius: 10px; padding: 11px 12px;
-      font-size: 12px; font-weight: 700; color: #ffffff;
-      background: linear-gradient(135deg, #0284c7, #22d3ee); cursor: pointer;
+    .ta.piu { color: var(--yl); }
+    .ta.hut { color: var(--rd); }
+
+    .abtn {
+      background: var(--sf); border: 1px solid var(--bd); color: var(--tx);
+      font-size: 12px; font-weight: 700; cursor: pointer; padding: 7px 9px; border-radius: 9px;
+      touch-action: manipulation;
     }
-    .tg-btn:disabled { opacity: 0.6; cursor: not-allowed; }
-    .tg-cfg { background: var(--sf2); border: 1px solid var(--bd); color: var(--tx); padding: 10px 12px; border-radius: 10px; font-size: 12px; font-weight: 600; cursor: pointer; }
-    .tg-box { display: none; margin-top: 10px; padding: 12px; background: var(--sf2); border: 1px solid var(--bd); border-radius: 12px; gap: 8px; flex-direction: column; }
-    .tg-box.open { display: flex; }
-    .tg-hint { font-size: 11px; color: var(--mt); line-height: 1.4; }
-    .tools { display: flex; gap: 8px; margin-top: 10px; flex-wrap: wrap; }
-    .tbtn { flex: 1; min-width: 100px; background: var(--sf2); border: 1px solid var(--bd); color: var(--tx); padding: 10px; border-radius: 10px; font-size: 12px; font-weight: 600; cursor: pointer; }
-    .tbtn.dng { color: var(--rd); }
-    .tbtn.armed { background: var(--rdb); border-color: var(--rd); color: var(--rd); }
-    .toast {
-      position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%) translateY(20px);
-      background: #162033; border: 1px solid rgba(52, 245, 197, 0.35); color: #f8fafc;
-      padding: 10px 16px; border-radius: 12px; font-size: 12px; font-weight: 600;
-      opacity: 0; pointer-events: none; transition: all 0.25s; z-index: 99;
-      max-width: 90vw; text-align: center; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
-    }
-    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
-  </style>
-</head>
-<body>
-  <div class="app">
-    <header class="hd">
-      <div class="br">
-        <div class="logo">
-          <img src="logo.jpg" alt="CuanLog" onerror="this.style.display='none';this.nextElementSibling.style.display='block';" />
-          <svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" aria-label="Logo CuanLog">
-            <defs>
-              <linearGradient id="g1" x1="0%" y1="0%" x2="100%" y2="100%">
-                <stop offset="0%" stop-color="#22d3ee" />
-                <stop offset="50%" stop-color="#34f5c5" />
-                <stop offset="100%" stop-color="#7c5cff" />
-              </linearGradient>
-              <linearGradient id="g2" x1="0%" y1="100%" x2="100%" y2="0%">
-                <stop offset="0%" stop-color="#38bdf8" />
-                <stop offset="100%" stop-color="#34f5c5" />
-              </linearGradient>
-            </defs>
-            <rect width="120" height="120" rx="22" fill="#0c101b" />
-            <line x1="60" y1="20" x2="60" y2="30" stroke="url(#g1)" stroke-width="3" stroke-linecap="round" />
-            <circle cx="60" cy="17" r="5" fill="#172033" stroke="url(#g1)" stroke-width="2.5" />
-            <rect x="14" y="51" width="9" height="24" rx="4.5" fill="#182033" stroke="url(#g1)" stroke-width="2.5" />
-            <rect x="97" y="51" width="9" height="24" rx="4.5" fill="#182033" stroke="url(#g1)" stroke-width="2.5" />
-            <rect x="24" y="30" width="72" height="66" rx="22" fill="#161c2e" stroke="url(#g1)" stroke-width="3.2" />
-            <rect x="33" y="42" width="54" height="36" rx="12" fill="#0c1526" stroke="#34f5c5" stroke-width="2.2" />
-            <polyline points="42,68 53,57 60,64 74,50" fill="none" stroke="url(#g2)" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round" />
-            <polygon points="67,48 78,46 76,57" fill="#34f5c5" />
-            <rect x="52" y="85" width="16" height="3.5" rx="2" fill="#34f5c5" />
-          </svg>
-        </div>
-        <div>
-          <h1>CuanLog</h1>
-          <span>Catatan Arus Kas Harian</span>
-        </div>
-      </div>
-      <button id="themeBtn" class="ibtn" type="button" title="Ganti Tema">☀️</button>
-    </header>
+    .abtn.lunas { background: var(--grb); border-color: rgba(5, 150, 105, 0.3); color: var(--gr); }
+    .abtn.del { color: var(--rd); }
+    .empty { text-align: center; padding: 22px 12px; color: var(--mt); font-size: 13px; }
 
-    <section class="bal">
-      <svg class="bal-art" viewBox="0 0 480 240" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-        <defs>
-          <linearGradient id="balGlow1" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stop-color="#22d3ee" stop-opacity="0.7" />
-            <stop offset="100%" stop-color="#34f5c5" stop-opacity="0.1" />
-          </linearGradient>
-          <linearGradient id="balGlow2" x1="100%" y1="0%" x2="0%" y2="100%">
-            <stop offset="0%" stop-color="#7c5cff" stop-opacity="0.65" />
-            <stop offset="100%" stop-color="#22d3ee" stop-opacity="0.05" />
-          </linearGradient>
-        </defs>
-        <circle cx="420" cy="40" r="115" fill="url(#balGlow1)" />
-        <circle cx="370" cy="195" r="130" fill="url(#balGlow2)" />
-        <g stroke="#34f5c5" stroke-width="1.5" fill="none" opacity="0.55">
-          <path d="M295 35 H355 L375 55 H445" />
-          <circle cx="292" cy="35" r="3.5" fill="#34f5c5" />
-          <path d="M315 170 H380 L405 145 H455" />
-          <circle cx="312" cy="170" r="3.5" fill="#22d3ee" />
-          <rect x="332" y="82" width="38" height="26" rx="5" />
-          <line x1="332" y1="95" x2="370" y2="95" />
-          <line x1="346" y1="82" x2="346" y2="108" />
-        </g>
-      </svg>
-      <div class="bal-body">
-        <div class="blbl">Total Saldo</div>
-        <div id="totalBalance" class="bamt">Rp 0</div>
-        <div class="wg">
-          <div class="wb"><small>Tunai (Cash)</small><strong id="cashBalance">Rp 0</strong></div>
-          <div class="wb"><small>Bank / E-Wallet</small><strong id="bankBalance">Rp 0</strong></div>
-        </div>
-        <div class="fr">
-          <div class="fi"><small>Total Pemasukan</small><span id="totalIncome" class="fin">+Rp 0</span></div>
-          <div class="fi"><small>Total Pengeluaran</small><span id="totalExpense" class="fout">-Rp 0</span></div>
-        </div>
-      </div>
-    </section>
-
-    <section class="card">
-      <div class="st">
-        <span id="formTitle">Catat Transaksi</span>
-        <span id="editBadge" style="font-size:11px;color:var(--cy);display:none;">Mode Edit</span>
-      </div>
-      <div class="tabs">
-        <button type="button" id="tabIn" class="tab ain">+ Masuk</button>
-        <button type="button" id="tabOut" class="tab">- Keluar</button>
-        <button type="button" id="tabTr" class="tab">⇄ Transfer</button>
-      </div>
-      <form id="txForm" class="fg">
-        <div class="fl">
-          <label for="amount">Nominal</label>
-          <div class="aw">
-            <span class="ap">Rp</span>
-            <input type="text" id="amount" inputmode="numeric" placeholder="0" autocomplete="off" required />
-          </div>
-        </div>
-
-        <div id="standardFields" class="r2">
-          <div class="fl">
-            <label for="wallet">Dompet</label>
-            <select id="wallet">
-              <option value="Cash">Cash (Tunai)</option>
-              <option value="Bank">Bank / E-Wallet</option>
-            </select>
-          </div>
-          <div class="fl">
-            <label for="category">Kategori</label>
-            <div class="cat-row">
-              <select id="category"></select>
-              <button type="button" id="addCatBtn" class="mbtn" title="Tambah Kategori">+ Kat</button>
-            </div>
-          </div>
-        </div>
-
-        <div id="transferFields" class="r2" style="display:none;">
-          <div class="fl">
-            <label for="fromWallet">Dari Dompet</label>
-            <select id="fromWallet">
-              <option value="Bank">Bank / E-Wallet</option>
-              <option value="Cash">Cash (Tunai)</option>
-            </select>
-          </div>
-          <div class="fl">
-            <label for="toWallet">Ke Dompet</label>
-            <select id="toWallet">
-              <option value="Cash">Cash (Tunai)</option>
-              <option value="Bank">Bank / E-Wallet</option>
-            </select>
-          </div>
-        </div>
-
-        <div class="r2">
-          <div class="fl">
-            <label for="note">Catatan</label>
-            <input type="text" id="note" placeholder="Orderan / Makan" maxlength="60" />
-          </div>
-          <div class="fl">
-            <label for="date">Tanggal</label>
-            <input type="date" id="date" required />
-          </div>
-        </div>
-        <button type="submit" id="submitBtn" class="sbtn">Simpan Transaksi</button>
-        <button type="button" id="cancelEditBtn" class="cancel-edit">Batal Edit</button>
-      </form>
-    </section>
-
-    <section class="card">
-      <div class="st">
-        <span>Riwayat &amp; Grafik</span>
-        <span id="txCount" style="font-size:12px;color:var(--mt)">0 data</span>
-      </div>
-
-      <div class="ch-wrap">
-        <div class="ch-hd">
-         
+    /* Akun / Rekening Cards */
+    .acc-group { margin-bottom: 14px; }
+    .acc-group-title { font-size: 11px; font-weight: 800; color: var(--mt); text-transform: uppercase; letter-spacing: 0.6px; margin-bottom: 8px; }
+    .acc-card {
+      display: f
